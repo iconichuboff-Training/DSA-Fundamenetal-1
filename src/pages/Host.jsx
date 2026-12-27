@@ -18,6 +18,9 @@ import {
   EyeOff,
   SkipBack,
   SkipForward,
+  KeyRound,
+  ArrowRight,
+  AlertCircle,
 } from 'lucide-react';
 import { createRoomSync } from '../lib/sync.js';
 import {
@@ -36,8 +39,119 @@ import CodeBlock from '../components/CodeBlock.jsx';
 import QrModal from '../components/QrModal.jsx';
 
 const groupedTopics = getGroupedTopics();
+const TUTOR_AUTH_KEY = 'classboard-tutor-verified';
+const TUTOR_PASSWORD = import.meta.env.VITE_TUTOR_PASSWORD || 'Yuva10';
+
+function checkTutorVerified() {
+  try {
+    return sessionStorage.getItem(TUTOR_AUTH_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
 
 export default function Host() {
+  const [searchParams] = useSearchParams();
+  const roomHint = normalizeRoomCode(searchParams.get('room'));
+  const [verified, setVerified] = useState(checkTutorVerified);
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState('');
+
+  if (verified) {
+    return <HostRemote />;
+  }
+
+  const handleUnlock = (e) => {
+    e.preventDefault();
+    if (password.trim() === TUTOR_PASSWORD) {
+      try {
+        sessionStorage.setItem(TUTOR_AUTH_KEY, '1');
+      } catch {
+        // Ignore storage errors in private browsing
+      }
+      setError('');
+      setVerified(true);
+    } else {
+      setError('Incorrect password. Please try again.');
+    }
+  };
+
+  return (
+    <div className="flex min-h-dvh items-center justify-center bg-slate-50 px-4 py-8">
+      <div className="w-full max-w-sm rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="mb-5 text-center">
+          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700">
+            <KeyRound className="h-7 w-7" />
+          </div>
+          <h1 className="text-xl font-extrabold tracking-tight text-slate-900">
+            Tutor Verification
+          </h1>
+          <p className="mt-1 text-xs font-medium text-slate-500">
+            Enter the tutor password to open the classroom remote.
+          </p>
+          {roomHint && (
+            <span className="mt-2.5 inline-block rounded-full bg-slate-100 px-3 py-1 font-mono text-[11px] font-bold tracking-widest text-slate-700">
+              ROOM: {roomHint}
+            </span>
+          )}
+        </div>
+
+        <form onSubmit={handleUnlock} className="space-y-3.5">
+          <div className="relative">
+            <input
+              type={showPassword ? 'text' : 'password'}
+              value={password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                if (error) setError('');
+              }}
+              placeholder="Enter tutor password"
+              autoFocus
+              autoComplete="current-password"
+              className="w-full rounded-2xl border-2 border-slate-200 bg-slate-50 py-3.5 pl-4 pr-12 text-center font-mono text-lg font-bold tracking-wider text-slate-900 outline-none transition-colors placeholder:font-sans placeholder:text-sm placeholder:font-medium placeholder:tracking-normal placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-200/70"
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </div>
+
+          {error && (
+            <div className="animate-fade-slide flex items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700">
+              <AlertCircle className="h-4 w-4 shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
+
+          <button
+            type="submit"
+            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-5 py-3.5 text-sm font-extrabold text-white shadow-sm transition-transform active:scale-[0.98]"
+          >
+            Unlock Tutor Remote
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        </form>
+
+        <div className="mt-4 text-center">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-slate-800"
+          >
+            <HomeIcon className="h-3.5 w-3.5" />
+            Back to Home
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function HostRemote() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialRoom = normalizeRoomCode(searchParams.get('room'));
 

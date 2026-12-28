@@ -4,36 +4,18 @@
  * To add a new lesson, drop a topic file in /src/topics/ and add it to TOPICS below.
  * Both the Tutor Remote dropdown and Student Live View pick it up automatically.
  */
-import javaBasics from './javaBasics.js';
-import controlTwoSum from './controlTwoSum.js';
-import arraysIndex from './arraysIndex.js';
-import practiceSum from './practiceSum.js';
-import practiceSwap from './practiceSwap.js';
-import stringFunctions from './stringFunctions.js';
-import timeComplexity from './timeComplexity.js';
-import searchLinear from './searchLinear.js';
-import searchBinary from './searchBinary.js';
-import sortBubble from './sortBubble.js';
-import sortSelection from './sortSelection.js';
-import sortInsertion from './sortInsertion.js';
-import sortMerge from './sortMerge.js';
-import sortQuick from './sortQuick.js';
+import linkedList from './linkedList.js';
+import stackQueue from './stackQueue.js';
+import tree from './tree.js';
+import dynamicProgramming from './dynamicProgramming.js';
+import practiceCoinChange from './practiceCoinChange.js';
 
 export const TOPICS = [
-  javaBasics,
-  controlTwoSum,
-  arraysIndex,
-  practiceSum,
-  practiceSwap,
-  stringFunctions,
-  timeComplexity,
-  searchLinear,
-  searchBinary,
-  sortBubble,
-  sortSelection,
-  sortInsertion,
-  sortMerge,
-  sortQuick,
+  linkedList,
+  stackQueue,
+  tree,
+  dynamicProgramming,
+  practiceCoinChange,
 ];
 
 export const DEFAULT_TOPIC_ID = TOPICS[0].id;

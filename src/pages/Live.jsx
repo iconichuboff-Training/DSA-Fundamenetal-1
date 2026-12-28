@@ -201,6 +201,11 @@ export default function Live() {
           <h1 className="mt-0.5 text-lg font-extrabold tracking-tight text-slate-900">
             {currentTopic.title}
           </h1>
+          {currentTopic.definition && (
+            <p className="mt-1 rounded-xl bg-slate-50 px-2.5 py-1.5 text-[11px] font-medium leading-snug text-slate-600">
+              <span className="font-bold text-slate-800">Definition:</span> {currentTopic.definition}
+            </p>
+          )}
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100">
             <div
               className="h-full rounded-full bg-indigo-600 transition-all duration-300"

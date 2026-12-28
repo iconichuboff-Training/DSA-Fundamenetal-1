@@ -1,25 +1,15 @@
-import JavaBasicsVisual from './visuals/JavaBasicsVisual.jsx';
-import TwoSumVisual from './visuals/TwoSumVisual.jsx';
-import ArrayIndexVisual from './visuals/ArrayIndexVisual.jsx';
-import PracticeSumVisual from './visuals/PracticeSumVisual.jsx';
-import PracticeSwapVisual from './visuals/PracticeSwapVisual.jsx';
-import StringFunctionsVisual from './visuals/StringFunctionsVisual.jsx';
-import BigOGraphVisual from './visuals/BigOGraphVisual.jsx';
-import SearchVisual from './visuals/SearchVisual.jsx';
-import SortBarsVisual from './visuals/SortBarsVisual.jsx';
-import MergeSortVisual from './visuals/MergeSortVisual.jsx';
+import LinkedListVisual from './visuals/LinkedListVisual.jsx';
+import StackQueueVisual from './visuals/StackQueueVisual.jsx';
+import TreeVisual from './visuals/TreeVisual.jsx';
+import DpTableVisual from './visuals/DpTableVisual.jsx';
+import CoinChangeVisual from './visuals/CoinChangeVisual.jsx';
 
 const VISUAL_MAP = {
-  'java-basics': JavaBasicsVisual,
-  'two-sum': TwoSumVisual,
-  'arrays-index': ArrayIndexVisual,
-  'practice-sum': PracticeSumVisual,
-  'practice-swap': PracticeSwapVisual,
-  'string-functions': StringFunctionsVisual,
-  'big-o': BigOGraphVisual,
-  search: SearchVisual,
-  'sort-bars': SortBarsVisual,
-  'merge-sort': MergeSortVisual,
+  'linked-list': LinkedListVisual,
+  'stack-queue': StackQueueVisual,
+  tree: TreeVisual,
+  'dp-table': DpTableVisual,
+  'coin-change': CoinChangeVisual,
 };
 
 export default function TopicVisual({ topic, step }) {

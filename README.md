@@ -1,64 +1,36 @@
-# ClassBoard Live — Java & DSA Classroom Visualizer
+# ClassBoard Live — DSA Core Classroom Visualizer
 
-A mobile-first, real-time web app for teaching Java and Data Structures & Algorithms. Teach on a physical blackboard while students follow animated, step-by-step visuals on their phones — zero audio, video, login, or app installation required.
+A mobile-first, real-time web app for teaching Data Structures & Algorithms. Teach on a physical blackboard while students follow animated, step-by-step visuals on their phones — zero audio, video, login, or app installation required.
 
-## Quick Start (Zero-Setup Local Demo Mode)
+## Included Curriculum (5 Interactive Topics)
 
-When Supabase environment variables are not configured, the app automatically runs in **Local Demo Mode** using the browser `BroadcastChannel` API + `localStorage` snapshot. You can test **Tutor** and **Student** views side-by-side in two browser tabs:
+1. **Linked List (`linked-list`)** — Node anatomy, traversal, head insert `O(1)`, tail insert, and deleting a middle node.
+2. **Stack & Queue (`stack-queue`)** — Side-by-side **LIFO** vs. **FIFO** (`push`/`pop` vs. `add`/`remove`, `peek`, and real-world uses).
+3. **Binary Tree & BST (`tree`)** — Root, parents, leaves, BST rule, searching for `40`, and sorted Inorder traversal.
+4. **Dynamic Programming (`dynamic-programming`)** — Overlapping subproblems and bottom-up Fibonacci DP table (`O(2ⁿ)` → `O(n)`).
+5. **Practice Question: Coin Change (`practice-coin-change`)** — **Logic-only visual (no code)**: minimum coins from `{1, 3, 4}` to make amount `6`, proving DP (`3 + 3 = 2 coins`) beats Greedy (`4 + 1 + 1 = 3 coins`).
 
+## Key Controls
+
+- **Tutor Password Gate (`/host`)**: Requires password (`Yuva10` by default, or override with `VITE_TUTOR_PASSWORD`).
+- **Tutor-Only Topic Controls**: Grouped dropdown + **Prev / Next Topic** buttons + last-step **Next Topic** thumb button.
+- **Tutor-Controlled Code Visibility**: Students only see Java code after the tutor taps **Show Code to Students** (Practice Questions are logic-only with no code).
+- **Locked vs. Self-Paced Mode**: Students follow the tutor when locked, or replay steps inside the current topic when unlocked.
+- **Silent Classroom Feedback**: Students tap **Got It** or **Re-explain** to send live pings to the tutor.
+
+## Setup
+
+### Local Demo Mode (No Keys Needed)
 ```bash
 npm install
 npm run dev
 ```
+Open `http://localhost:5173`, start a tutor session, enter **`Yuva10`**, tap **QR → Open** to open a synced student tab.
 
-1. Open `http://localhost:5173` and click **Create Room & Open Remote** (`/host?room=CODE`).
-2. Tap **QR** on the Tutor Remote and click **Open** (opens `/live?room=CODE` in a new tab).
-3. Step through topics, toggle Lock/Unlock, Play/Pause auto-step, and tap **Got It** / **Re-explain** on the student tab to watch live two-way sync.
-
-## Connecting Supabase Realtime
-
-1. Create a free Supabase project at [supabase.com](https://supabase.com).
-2. Copy `.env.example` to `.env`:
-   ```bash
-   cp .env.example .env
-   ```
-3. Fill in your project credentials:
-   ```env
-   VITE_SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
-   VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
-   ```
-4. No database tables are required — ClassBoard Live uses **Supabase Realtime Broadcast** and **Presence** channels directly (`classboard:<ROOM_CODE>`).
-
-## Deploying to Vercel
-
-1. Push this repository to GitHub/GitLab/Bitbucket and import it into Vercel.
-2. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in **Project Settings → Environment Variables**.
-3. `vercel.json` is already configured with SPA rewrites so `/host` and `/live?room=CODE` work cleanly on direct load and QR scans.
-
-## Real-Time Sync Payload
-
-Every state transition broadcasts a lightweight JSON object:
-
-```json
-{
-  "topic": "sort-bubble",
-  "step": 4,
-  "locked": true,
-  "playing": false
-}
+### Supabase Realtime + Vercel
+Set these environment variables in `.env` (local) and in **Vercel → Project Settings → Environment Variables**:
+```env
+VITE_SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
+VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
 ```
-
-## Included Curriculum (14 Interactive Topics)
-
-1. **Java Fundamentals**: `java-basics`
-2. **Control Statements**: `control-statements-two-sum`
-3. **Arrays**: `arrays-index`
-4. **Practice Questions**: `practice-sum-two-numbers`, `practice-swap-temp`
-5. **Strings**: `string-functions`
-6. **Time Complexity**: `time-complexity-graph`
-7. **Search Algorithms**: `search-linear`, `search-binary`
-8. **Sorting Algorithms**: `sort-bubble`, `sort-selection`, `sort-insertion`, `sort-merge`, `sort-quick`
-
-## Adding a New Topic
-
-Create a new file inside `src/topics/` exporting `{ id, title, shortTitle, group, visualType, description, code, autoPlayMs, steps }`, then import and append it to `TOPICS` in `src/topics/index.js`. Both the Tutor dropdown and Student Live View pick it up automatically.
+`vercel.json` is pre-configured for SPA routing (`/`, `/host`, `/live?room=CODE`).

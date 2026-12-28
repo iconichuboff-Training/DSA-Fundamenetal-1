@@ -47,7 +47,7 @@ export default function Home() {
             ClassBoard <span className="text-indigo-600">Live</span>
           </h1>
           <p className="mt-1.5 text-sm font-medium text-slate-600">
-            Real-time Java &amp; DSA visuals synced straight to every student&apos;s phone.
+            Live visual lessons for Linked List, Stack &amp; Queue, Tree, DP &amp; Coin Change.
           </p>
         </header>
 

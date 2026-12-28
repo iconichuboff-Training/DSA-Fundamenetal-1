@@ -517,6 +517,13 @@ function HostRemote() {
             </button>
           </div>
 
+          {/* Topic Definition */}
+          {currentTopic.definition && (
+            <p className="mt-2 rounded-xl bg-slate-50 px-2.5 py-1.5 text-[11px] font-medium leading-snug text-slate-600">
+              <span className="font-bold text-slate-800">Define:</span> {currentTopic.definition}
+            </p>
+          )}
+
           {/* Progress */}
           <div className="mt-2.5 flex items-center justify-between text-[11px] font-bold text-slate-600">
             <span className="truncate pr-2">{currentStepData?.title}</span>
